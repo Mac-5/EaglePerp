@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";
+
+contract MockPriceFeed is AggregatorV3Interface {
+    int256 private price;
+
+    constructor(int256 _price) {
+        price = _price;
+    }
+
+    function setPrice(int256 _price) external {
+        price = _price;
+    }
+
+    function latestRoundData()
+        external
+        view
+        override
+        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)
+    {
+        return (0, price, block.timestamp, block.timestamp, 0);
+    }
+
+    function getLatestPrice() external view returns (int256) {
+        require(price > 0, "Price not set");
+        return price;
+    }
+    // Stubbed unused functions
+
+    function decimals() external pure override returns (uint8) {
+        return 8;
+    }
+
+    function description() external pure override returns (string memory) {
+        return "Mock BTC/USD Price Feed";
+    }
+
+    function version() external pure override returns (uint256) {
+        return 1;
+    }
+
+    function getRoundData(uint80) external pure override returns (uint80, int256, uint256, uint256, uint80) {
+        revert("Not implemented");
+    }
+}

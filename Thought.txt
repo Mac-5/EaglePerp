@@ -1,0 +1,30 @@
+NOTE: DELIVERABLES
+1. LIQUIDITY PROVIDERS CAN DEPOSIT AND WITHDRAW LIQUIDITY
+   Q.   Can anybody be a liquidity provider? yes anybody can be a liquidity provider
+
+Traces:
+  [43609] TestEagle::testDepositLiquidity()
+    ├─ [0] VM::prank(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]
+)
+    │   └─ ← [Return]
+    ├─ [24345] Eagle::depositLiquidity{value: 1000000000000000000}(100
+0000000000000000 [1e18])
+    │   ├─ emit LiquidityDeposited(provider: bob: [0x1D96F2f6BeF1202E4
+Ce1Ff6Dad0c2CB002861d3e], amount: 1000000000000000000 [1e18])
+    │   └─ ← [Stop]
+    ├─ [823] Eagle::liquidityProviders(bob: [0x1D96F2f6BeF1202E4Ce1Ff6
+Dad0c2CB002861d3e]) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    └─ ← [Stop]
+
+DONE
+
+2. A WAY TO GET REALTIME PRICE OF THE ASSET TRADED
+    Q.   How is the price feed implemented? using chainlink price feed --DONE
+
+3. TRADERS CAN OPEN A PERPETUAL POSITION FOR BTC WITH A GIVEN SIZE AND COLLATERAL
+4. TRADERS CAN INCREASE THE SIZE OF THE PERPETUAL POSITION
+5. TRADERS CAN INCREASE THE COLLATERAL OF THE PERPETUAL POSITION
+6. TRADERS CANNOT UTILIZE MORE THAN A CONFIGURED PERCENTAGE OF THE DEPOSITED LIQUIDITY
+7. LIQUIDITY PROVIDERS CANNOT WITHDRAW LIQUIDITY THAT IS RESERVED FOR POSITIONS
+
